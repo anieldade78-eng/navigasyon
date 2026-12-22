@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Navigasyon</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b4a9e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Navigasyon">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map" aria-label="Harita"></div>
+
+<header id="top">
+  <form id="searchForm" role="search">
+    <input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Adres, sokak veya yer ara" aria-label="Adres, sokak veya yer ara">
+    <button type="submit">Ara</button>
+  </form>
+  <div id="chips" role="group" aria-label="Haritada göster"></div>
+  <p id="notice" role="status" hidden></p>
+</header>
+
+<section id="turn" hidden aria-live="polite">
+  <svg id="turnIcon" viewBox="0 0 48 48" aria-hidden="true"><path/></svg>
+  <div><strong id="turnDist"></strong><span id="turnText"></span></div>
+</section>
+<p id="alert" role="status" hidden></p>
+
+<div id="side">
+  <button id="locate" type="button" aria-label="Konumuma git"><svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M12 6a6 6 0 1 0 0 12a6 6 0 0 0 0-12z"/></svg></button>
+  <button id="settings" type="button" aria-label="Ayarlar"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6"/></svg></button>
+</div>
+
+<section id="sheet" hidden aria-label="Ayrıntılar">
+  <button id="close" type="button" aria-label="Kapat">✕</button>
+  <div id="body"></div>
+</section>
+
+<footer id="nav" hidden>
+  <div><strong id="eta"></strong><span id="left"></span></div>
+  <button id="mute" type="button" aria-pressed="false">Sesi kapat</button>
+  <button id="stop" type="button">Bitir</button>
+</footer>
+<script src="vendor/maplibre-gl.js"></script>
+<script src="vendor/mvt.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
